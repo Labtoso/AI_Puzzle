@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Level 08 // Metadaten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<canvas id="matrixRain"></canvas>
+
+<div class="wrap">
+  <p class="eyebrow">KAPITEL 02 // LETZTE STUFE — LEVEL 08</p>
+  <h1 class="glitch" data-text="METADATEN">METADATEN</h1>
+  <p class="lead">Eine kurze Tonaufnahme. Der Ton selbst sagt dir nichts. Was drumherum über sie gespeichert ist, vielleicht schon.</p>
+
+  <div class="progress-track">
+    <span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span>
+  </div>
+
+  <div class="panel">
+    <div class="terminal-line"><span class="prompt">system@zion:~$</span> ls -la aufnahme.wav</div>
+    <div class="terminal-line" style="color:#3a5a45;">Letzte Stufe. Kein Klartext auf dieser Seite.</div>
+    <p style="margin:16px 0;">
+      <a href="aufnahme.wav" download class="btn">aufnahme.wav herunterladen ↓</a>
+    </p>
+
+    <div class="field">
+      <label for="codeInput">Zugangscode</label>
+      <input type="text" id="codeInput" autocomplete="off" placeholder="••••••••" spellcheck="false">
+    </div>
+    <button type="button" class="btn" id="submitBtn">Entsperren →</button>
+    <p class="msg" id="msg"></p>
+
+    <p class="hint-toggle" id="hintToggle">Hinweis anzeigen</p>
+    <p class="hint-body" id="hintBody">Dateien wissen oft mehr über sich selbst, als sie klingen lassen. Eigenschaften/Details ist ein Anfang.</p>
+  </div>
+
+  <a href="../" class="back-link">← zurück zur Übersicht</a>
+</div>
+
+<footer class="foot">// Level 8 von 8</footer>
+
+<script src="../script.js"></script>
+<script>
+  if (getUnlockedLevel() < 8) window.location.href = '../level7/';
+
+  const CODE = 'ZION';
+  const input = document.getElementById('codeInput');
+  const msg = document.getElementById('msg');
+
+  document.getElementById('submitBtn').addEventListener('click', attempt);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') attempt(); });
+
+  function attempt() {
+    checkCodeInput(input, CODE, () => {
+      unlockLevel(9);
+      setTimeout(() => { window.location.href = '../success.html'; }, 900);
+    }, msg);
+  }
+
+  document.getElementById('hintToggle').addEventListener('click', () => {
+    document.getElementById('hintBody').classList.toggle('open');
+  });
+</script>
+</body>
+</html>
